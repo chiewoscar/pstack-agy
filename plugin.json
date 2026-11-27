@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pstack-agy",
+  "displayName": "pstack",
+  "version": "0.1.0",
+  "description": "Unofficial Antigravity adaptation of pstack engineering workflows, based on cstack and pstack-codex. Bundles 57 skills, 23 playbooks, and 2 custom agents.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Use /how to explain how this subsystem works.",
+    "Run /interrogate to adversarially review my current diff.",
+    "Use /poteto-mode to fix this bug, prove it works, and prepare a reviewable PR."
+  ],
+  "author": {
+    "name": "chiewoscar",
+    "url": "https://github.com/chiewoscar"
+  },
+  "homepage": "https://github.com/chiewoscar/pstack-agy",
+  "repository": "https://github.com/chiewoscar/pstack-agy",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "cstack",
+    "engineering",
+    "review",
+    "verification",
+    "skills"
+  ]
+}
