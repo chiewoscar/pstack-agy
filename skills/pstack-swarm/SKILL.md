@@ -1,6 +1,6 @@
 ---
-name: swarm
-description: "Use only when explicitly invoked or routed by another pstack skill. Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+name: pstack-swarm
+description: "Use only when explicitly invoked or routed by another pstack skill. Fan out N parallel workers, drain them, and return one report. Use for /pstack-swarm, 'pstack swarm', or parallel coverage, races, gauntlets, and exploration (renamed from swarm to avoid clashing with Antigravity's built-in /swarm)."
 ---
 
 Antigravity runtime: Read `../../references/agy-runtime.md` before following tool or agent steps. Host and user instructions take precedence.

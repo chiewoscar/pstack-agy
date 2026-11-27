@@ -1,6 +1,6 @@
 ---
-name: tdd
-description: "Use only when explicitly invoked or routed by another pstack skill. Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
+name: pstack-tdd
+description: "Use only when explicitly invoked (/pstack-tdd) or routed by another pstack skill. Targeted regression-test-first workflow when the user explicitly asks for pstack TDD or when a bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
 ---
 
 Antigravity runtime: Read `../../references/agy-runtime.md` before following tool or agent steps. Host and user instructions take precedence.

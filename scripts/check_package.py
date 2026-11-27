@@ -28,6 +28,9 @@ def main() -> None:
     assert len(skills) == 57, f"Expected 57 skills, found {len(skills)}"
     assert not (ROOT / "skills" / "ketchup-video").exists()
     assert not (ROOT / "skills" / "make-bot-ui").exists()
+    for colliding in ("swarm", "tdd", "teach"):
+        assert not (ROOT / "skills" / colliding).exists(), f"Colliding skill name should stay prefixed: {colliding}"
+        assert (ROOT / "skills" / f"pstack-{colliding}" / "SKILL.md").is_file(), f"Missing renamed skill: pstack-{colliding}"
     for skill in skills:
         lines = skill.read_text(encoding="utf-8-sig").splitlines()
         assert lines[0] == "---", skill

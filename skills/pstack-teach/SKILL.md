@@ -1,6 +1,6 @@
 ---
-name: teach
-description: "Use only when explicitly invoked or routed by another pstack skill. Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
+name: pstack-teach
+description: "Use only when explicitly invoked (/pstack-teach) or routed by another pstack skill. Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this codebase/change', 'help me really understand X', or 'explain this change or subsystem to me'."
 ---
 
 Antigravity runtime: Read `../../references/agy-runtime.md` before following tool or agent steps. Host and user instructions take precedence.

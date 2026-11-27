@@ -55,8 +55,8 @@ Invoke any bundled skill with `/<skill-name>` in chat, or select **`poteto-agent
 
 | Need | Skill |
 | --- | --- |
-| Understand a subsystem or its history | `/how`, `/why`, `/teach`, `/recall` |
-| Design or parallelize a change | `/architect`, `/arena`, `/swarm`, `/poteto-mode` |
+| Understand a subsystem or its history | `/how`, `/why`, `/pstack-teach`, `/recall` |
+| Design or parallelize a change | `/architect`, `/arena`, `/pstack-swarm`, `/poteto-mode` |
 | Challenge a diff and clean code or prose | `/interrogate`, `/blast-radius`, `/deslop`, `/no-comments`, `/unslop` |
 | Prove app behavior and record decisions | `/create-verification-skill`, `/maintain-verification-skill`, `/show-me-your-work` |
 | Formal verification & statecharts | `/create-formal-verification-skill`, `/maintain-formal-verification-skill`, `/statechart` |

@@ -48,8 +48,8 @@ WSL（`~/.gemini/config/plugins/pstack-agy`）与 Windows 桌面端 Antigravity 
 
 | 场景 | 技能 |
 | --- | --- |
-| 理解子系统与历史背景 | `/how`、`/why`、`/teach`、`/recall` |
-| 架构设计与并行探索 | `/architect`、`/arena`、`/swarm`、`/poteto-mode` |
+| 理解子系统与历史背景 | `/how`、`/why`、`/pstack-teach`、`/recall` |
+| 架构设计与并行探索 | `/architect`、`/arena`、`/pstack-swarm`、`/poteto-mode` |
 | 对抗审查与代码/文案清理 | `/interrogate`、`/blast-radius`、`/deslop`、`/no-comments`、`/unslop` |
 | 实证验证与决策日志 | `/create-verification-skill`、`/maintain-verification-skill`、`/show-me-your-work` |
 | 形式化验证与状态图 | `/create-formal-verification-skill`、`/maintain-formal-verification-skill`、`/statechart` |

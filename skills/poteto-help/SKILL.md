@@ -77,9 +77,9 @@ For a substantial task, use `/poteto-mode` (or select the bundled `poteto-agent`
 | [`/sharpen`](../sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. |
 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) | Maintain a reviewable TSV decision log for long-running or unattended work. |
 | [`/statechart`](../statechart/SKILL.md) | Model-check a TLA+ spec with TLC and render shortest bug paths as a Mermaid statechart. |
-| [`/swarm`](../swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one consolidated report. |
-| [`/tdd`](../tdd/SKILL.md) | Targeted test-first workflow when requested or when a cheap local regression test fits. |
-| [`/teach`](../teach/SKILL.md) | Combine `/how` and `/why` into one clear, plain explanation for a reader. |
+| [`/pstack-swarm`](../pstack-swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one consolidated report (prefixed to avoid clashing with Antigravity's built-in `/swarm`). |
+| [`/pstack-tdd`](../pstack-tdd/SKILL.md) | Targeted test-first workflow when requested or when a cheap local regression test fits (prefixed to avoid clashing with global `/tdd`). |
+| [`/pstack-teach`](../pstack-teach/SKILL.md) | Combine `/how` and `/why` into one clear, plain explanation for a reader (prefixed to avoid clashing with global `/teach`). |
 | [`/technical-writing`](../technical-writing/SKILL.md) | Layered technical writing standard for docs, RFCs, READMEs, PR descriptions, and commit messages. |
 | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) | TypeScript best practices when reading or editing `.ts` / `.tsx` files. |
 | [`/unslop`](../unslop/SKILL.md) | Cut AI writing tells from any prose surface. |
@@ -87,9 +87,9 @@ For a substantial task, use `/poteto-mode` (or select the bundled `poteto-agent`
 
 ## Close choices
 
-- `how` explains behavior; `why` explains rationale; `teach` combines both for a reader.
+- `how` explains behavior; `why` explains rationale; `pstack-teach` combines both for a reader.
 - `recall` reconstructs recent conversations; `ketchup` catches up only this chat since the user's previous message.
-- `arena` compares competing attempts at one task; `swarm` divides independent work; `interrogate` tries to break a change with executable evidence.
+- `arena` compares competing attempts at one task; `pstack-swarm` divides independent work; `interrogate` tries to break a change with executable evidence.
 - App verification drives real behavior. Formal verification checks stated properties under explicit bounds. Keep both tied to the code.
 - `correct` prevents repeated mistakes through architecture, types, checks, and docs. `reflect` proposes improvements to agent skills.
 

@@ -30,7 +30,7 @@ Choose the Antigravity primitive from the required effect, not from a copied Cur
 | `run_in_background: true` | `invoke_subagent` (always runs asynchronously in the background) | Stop calling tools or continue independent work; reactive wakeup delivers the reply. |
 | Worktree / writer isolation | `invoke_subagent` with `Workspace: "share"` (git-worktree-like shared repo copy) or `Workspace: "branch"` (isolated clone) | Prefer `Workspace: "share"` for parallel writers editing the same repo. |
 | Large multi-unit fan-out / race / pipeline | `run_workflow` (read the built-in `run-workflow` skill first) | Uses Python orchestration (`agent`, `parallel`, `pipeline`, `phase`). |
-| Built-in Antigravity `/swarm` board | Only call the `swarm` tool when already inside an active `/swarm` session or when the user explicitly invoked `/swarm` | Outside `/swarm`, use `invoke_subagent` or `run_workflow` for pstack's `swarm` skill fan-out. |
+| Built-in Antigravity `/swarm` board | Only call the `swarm` tool when already inside an active `/swarm` session or when the user explicitly invoked `/swarm` | Outside `/swarm`, use `invoke_subagent` or `run_workflow` for pstack's `pstack-swarm` skill fan-out. |
 | Independent headless CLI run | `agy --print` (`agy -p`) with `--sandbox` / `--mode` | Separate CLI session; use only when a standalone headless process is needed. |
 | Remote / cloud isolation | `agy --remote-agent` (only when configured and explicitly authorized by the user) | Never assume remote environments exist or carry uncommitted local files. |
 | Per-role `model` | `Model: "inherit"` by default; native `flash_lite` / `flash` / `pro` tiers when budgeted | External models only in explicit review opt-in (see Model policy). |
