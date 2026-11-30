@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "pstack-agy",
   "displayName": "pstack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unofficial Antigravity adaptation of pstack engineering workflows, based on cstack and pstack-codex. Bundles 57 skills, 23 playbooks, and 2 custom agents.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

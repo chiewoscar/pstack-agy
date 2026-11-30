@@ -19,7 +19,7 @@ agy plugin install https://github.com/chiewoscar/pstack-agy
 
 For Windows Antigravity App alongside WSL, install into both `~/.gemini/config/plugins/pstack-agy` (WSL) and `C:\Users\<user>\.gemini\config\plugins\pstack-agy` (Windows). Start a new conversation so Antigravity discovers all 57 skills and 2 custom agents (`poteto-agent` and `comment-sicko`).
 
-Use `/setup-pstack` to check prerequisites and model settings. No setup is required for a simple standalone skill. By default every skill and subagent stays on Antigravity's own configured model (`inherit`); external models are only used in adversarial reviews (like `/interrogate`) when explicitly opted in. Do not describe Cursor Custom Modes, model rule files, or `/loop` as Antigravity features.
+Use `/setup-pstack` to inspect available models (`agy models`), check prerequisites, and optionally write `~/.gemini/config/pstack-models.md`. Code delegates default to Antigravity's active session model (`inherit`), `/recall` uses `flash` / `flash_lite`, and multi-model panels / cross-vendor judges (`/interrogate`, `/arena`, `/show-me-your-work`, `eval`, `/blast-radius`) run distinct models via `agy -p --model <slug>` (or configured external CLIs). Do not describe Cursor Custom Modes or `/loop` as Antigravity features.
 
 For a substantial task, use `/poteto-mode` (or select the bundled `poteto-agent` custom agent) with the goal and an observable completion condition. Playbooks live inside `skills/poteto-mode/playbooks/` and are not separate slash commands. A request to babysit a PR stops at merge-ready; a request to ship authorizes the shipping workflow within the user's stated scope. A plan request produces a plan and does not authorize its execution.
 

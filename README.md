@@ -64,10 +64,9 @@ Invoke any bundled skill with `/<skill-name>` in chat, or select **`poteto-agent
 
 ## Model policy
 
-`pstack-agy` stays on **Antigravity's own configured model (`model: inherit`)** by default across all skills, playbooks, and bundled custom agents — it does not hardcode or require external third-party models (`opus`, `sonnet`, `gpt-*`, etc.).
-
-- **Native budgeting:** Use Antigravity's native subagent model tiers (`inherit`, `pro`, `flash`, `flash_lite`) when explicitly budgeting subagents.
-- **Review exception:** External or cross-vendor models are only used in adversarial review workflows (such as `/interrogate`) when you explicitly opt in and have an authorized external CLI available. Otherwise, reviews run on Antigravity's own model using distinct reviewer lenses and executable verification evidence.
+- **Code delegates & routine subagents:** Default to Antigravity's active session model (`Model: "inherit"` on `invoke_subagent`). Lightweight history sweeps (`/recall`) use native `flash` / `flash_lite` tiers.
+- **Multi-model panels & cross-vendor judges:** Workflows that depend on model diversity (`/interrogate`, `/arena`, `/show-me-your-work`, `eval`, `/blast-radius`, `/figure-it-out`, and `/pstack-swarm` model races) run distinct models from `agy models` via `agy -p --model <slug>` (for example `claude-opus-5-5-high`, `gemini-4-neon-xhigh`, and `claude-sonnet-5-5-high`), or via `swarm` inside `/swarm`, or any user-configured local CLI.
+- **Per-role configuration:** Run `/setup-pstack` to detect available models with `agy models`, pick a reasoning budget (`large` / `medium` / `small`), and write `~/.gemini/config/pstack-models.md`.
 
 ## How this maps to Antigravity
 

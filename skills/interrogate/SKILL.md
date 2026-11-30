@@ -7,7 +7,7 @@ Antigravity runtime: Read `../../references/agy-runtime.md` before following too
 
 # Interrogate
 
-Spawn up to three independent reviewers with distinct lenses to challenge the change. Give each the same intent, diff, and rubric plus its assigned lens. Stay on Antigravity's own configured model (`Model: "inherit"`) by default; external models are allowed here **only** when the user explicitly requests or opts in to external review models and an authorized CLI tool is installed. Agreement raises confidence only after each finding is verified against the code; lone findings still deserve scrutiny.
+Spawn up to three independent reviewers across distinct model families (plus distinct adversarial lenses) to challenge the change. Give each the same intent, diff, and rubric plus its assigned lens. Read `~/.gemini/config/pstack-models.md` (`interrogate reviewers`) if present, or use available models from `agy models` (for example `claude-opus-5-5-high`, `gemini-4-neon-xhigh`, and `claude-sonnet-5-5-high` or `gpt-oss-120b-medium`), plus any configured external agent CLI. Agreement raises confidence only after each finding is verified against the code; lone findings still deserve scrutiny.
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
@@ -34,7 +34,10 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 ## Step 3, Spawn Reviewers
 
-Spawn up to three read-only reviewers in parallel using `invoke_subagent` with `TypeName: "research"` (enforced read-only sandbox) and `Model: "inherit"` by default. Each reviewer gets a distinct adversarial lens. If the user explicitly asks for an external review model (and has an authorized external CLI available in the environment), you may run one or more review lenses through that external CLI as an additional independent perspective; otherwise keep all reviewers on Antigravity's own model and never invent unavailable model slugs. If delegation is unavailable, apply the lenses serially and disclose that limit.
+Spawn up to three read-only reviewers in parallel across different model families per `../../references/agy-runtime.md`:
+- Read `interrogate reviewers` from `~/.gemini/config/pstack-models.md` if present; otherwise pick up to three distinct models from `agy models` (default panel when available: `claude-opus-5-5-high`, `gemini-4-neon-xhigh`, and `claude-sonnet-5-5-high` or `gpt-oss-120b-medium`).
+- Run each distinct-model reviewer in parallel via `agy -p --sandbox --model <slug>` (or `swarm` with `model` inside an active `/swarm`, or a configured external CLI such as `claude -p`).
+- If `agy -p` or cross-model slugs are unavailable in the current environment, fall back to parallel read-only `invoke_subagent` calls (`TypeName: "research"`, `Model: "inherit"`) with distinct lenses and disclose clearly that multi-model diversity did not run. If delegation is unavailable, apply the lenses serially and disclose that limit.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

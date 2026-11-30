@@ -63,9 +63,9 @@ At the end of the run, before handing back, check the log told the truth. Compar
 
 Fix the log, not the story. If the work diverged from what a row claims, the row is wrong.
 
-## Independent review of the trail
+## Cross-model review of the trail
 
-Before handing back, request a bounded read-only reviewer when delegation is authorized and available. Give it the audit trail and the visible task digest or an available export. Use a different model family only when this host offers one and a user or host setting permits the override; otherwise use a distinct review lens and name the narrower independence. If delegation is unavailable, audit locally and say so. The review flags what the user should pay attention to, not a redo of the work.
+Before handing back, spawn a read-only reviewer on **another vendor's model** than the one that did the work (picked from `trail reviewer pool` in `~/.gemini/config/pstack-models.md` or `agy models` via `agy -p --sandbox --model <slug>`, or a configured external CLI). Self-review is not a substitute. Give it the audit trail and the run's transcript or visible task digest. If no cross-vendor model is available in the environment, fall back to a read-only `invoke_subagent` (`TypeName: "research"`) with an independent review lens and name the narrower independence; if delegation is unavailable, audit locally and say so. The review flags what the user should pay attention to, not a redo of the work.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

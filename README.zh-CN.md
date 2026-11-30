@@ -57,10 +57,9 @@ WSL（`~/.gemini/config/plugins/pstack-agy`）与 Windows 桌面端 Antigravity 
 
 ## 模型策略
 
-`pstack-agy` 默认全程使用 **Antigravity 当前配置的自有模型（`model: inherit`）**，不硬编码也不强制依赖 `opus`、`sonnet`、`gpt-*` 等外部模型。
-
-- **原生分级预算：** 需要子智能体成本分级时，使用 Antigravity 原生档位（`inherit`、`pro`、`flash`、`flash_lite`）。
-- **审查例外：** 仅在对抗性审查流程（如 `/interrogate`）中，且用户明确要求启用外部模型并已授权相应 CLI 工具时，才允许使用外部模型；否则保持使用 Antigravity 自有模型配合独立审查视角和可执行复现证据。
+- **代码委派与常规子智能体：** 默认使用 Antigravity 当前会话模型（`invoke_subagent` 的 `Model: "inherit"`）；`/recall` 等轻量历史检索使用原生 `flash` / `flash_lite` 档位。
+- **多模型评审团与跨厂商裁判：** 依赖模型多样性的工作流（`/interrogate`、`/arena`、`/show-me-your-work`、`eval`、`/blast-radius`、`/figure-it-out` 以及 `/pstack-swarm` 模型竞赛）会通过 `agy -p --model <slug>` 自动调度 `agy models` 中的不同模型家族（如 `claude-opus-5-5-high`、`gemini-4-neon-xhigh`、`claude-sonnet-5-5-high`），或在 `/swarm` 中按席位指定模型，也支持用户自行配置的本地外部 CLI。
+- **按角色配置：** 运行 `/setup-pstack` 检测 `agy models` 可用模型、选择预算档位（`large` / `medium` / `small`），并写入 `~/.gemini/config/pstack-models.md`。
 
 ## 校验
 

@@ -26,7 +26,7 @@ The N candidates will receive the same prompt, so the prompt is the contract. Ge
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
-3. Pick two or three candidates for distinct design directions. Stay on Antigravity's own configured model (`Model: "inherit"`) by default; do not invoke external third-party models here.
+3. Pick two or three candidates across distinct model families from `arena runners` in `~/.gemini/config/pstack-models.md`, or from `agy models` (default panel when available: `claude-opus-5-5-high`, `gemini-4-neon-xhigh`, and `claude-sonnet-5-5-high` or `gpt-oss-120b-medium`). Run each distinct-model seat via `agy -p --model <slug>` in its own isolated workspace/worktree (or via `swarm` with `model` inside `/swarm`, or a configured external CLI). If a slug is rejected or headless multi-model execution is unavailable, fall back to the nearest valid model from `agy models` or `invoke_subagent` (`Model: "inherit"`) with distinct design directions, keep at least two runners, and disclose the fallback.
 4. Assign isolated workspaces. Give each candidate writer `Workspace: "share"` (or `"branch"`) in `invoke_subagent`, or a distinct scratch output directory. N candidates writing to the same path is shared mutable state and fails the **principle-separate-before-serializing-shared-state** skill test.
 5. Choose the execution mode in `../../references/agy-runtime.md`: `invoke_subagent` with `Workspace: "share"` / `"branch"` for 2-3 candidates, or `run_workflow` when scripting larger multi-stage bakeoffs. Record the isolation mode used.
 
@@ -40,7 +40,7 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After candidates finish, spawn a read-only judge subagent (`invoke_subagent` with `TypeName: "research"`) to score all complete candidates against the rubric, or perform the scoring locally when delegation is unavailable. The judge sees complete candidates, never partial files. Review all candidates yourself before choosing.
+After candidates finish, spawn one read-only judge on a **different vendor's model** than the parent session, picked from `arena cross-judge pool` in `~/.gemini/config/pstack-models.md` or `agy models` (for example `claude-opus-5-5-high` when the parent runs Gemini, or `gemini-4-neon-xhigh` when the parent runs Claude). Run the judge with `agy -p --sandbox --model <slug>` (or `swarm` inside `/swarm`, or a configured external CLI). If no cross-vendor model is available in the environment, fall back to `invoke_subagent` (`TypeName: "research"`, `Model: "inherit"`) or score locally and state that the cross-vendor check did not run. The judge sees complete candidates by sanitized path label, never partial files. Review all candidates yourself before choosing.
 
 ## Phase D: Pick a base
 

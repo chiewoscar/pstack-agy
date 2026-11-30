@@ -25,7 +25,7 @@ Open a checklist (`update_steps`) with one entry per phase before launching anyt
 1. State the done predicate and the artifact or report the fan-out must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
 3. Set N from the user or derive it from the shape.
-4. **Model policy:** Stay on Antigravity's own configured model (`Model: "inherit"`) by default. Use native Antigravity tiers (`pro`, `flash`, `flash_lite`) only when explicitly budgeting; do not pull in external third-party models here.
+4. **Model policy:** Default to Antigravity's active session model (`Model: "inherit"` on `invoke_subagent`) for routine slice fan-outs, or native tiers (`pro`, `flash`, `flash_lite`) when budgeting. For a **model race** or cross-model comparison, assign each arm its explicit model from `agy models` (or `~/.gemini/config/pstack-models.md`) using `agy -p --model <slug>` (or `swarm` with `model` inside an active `/swarm`, or a configured external CLI), and name each arm's model up front.
 5. Give each writer its own isolated workspace (`Workspace: "share"` or `"branch"` in `invoke_subagent`, or a distinct scratch output directory). Never let parallel writers mutate the same files in `Workspace: "inherit"`.
 6. Choose the execution mode from `../../references/agy-runtime.md`:
    - `invoke_subagent` with `TypeName: "research"` for enforced read-only parallel coverage/review.
