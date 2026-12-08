@@ -19,7 +19,7 @@ Identify what to review from context:
 - If on a feature branch, run `git diff main...HEAD` (or the appropriate base branch) for the full changeset
 - If the user's message references recent work, gather the relevant files
 
-Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
+Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code. Keep the packaged diff focused on changed source files (`git diff HEAD -- src bridge ...`); for large new test suites or scratch probes (>50KB), pass file paths rather than inlining them in the diff bundle so `high`/`xhigh` reviewers are not bogged down reading redundant test boilerplate.
 
 ## Step 2, State the Intent
 
@@ -36,8 +36,8 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 Spawn up to three read-only reviewers in parallel across different model families per `../../references/agy-runtime.md`:
 - Read `interrogate reviewers` from `~/.gemini/config/pstack-models.md` if present; otherwise pick up to three distinct models from `agy models` (default panel when available: `claude-opus-5-5-high`, `gemini-4-neon-xhigh`, and `claude-sonnet-5-5-high` or `gpt-oss-120b-medium`).
-- Run each distinct-model reviewer in parallel via `agy -p --sandbox --model <slug>` (or `swarm` with `model` inside an active `/swarm`, or a configured external CLI such as `claude -p`).
-- If `agy -p` or cross-model slugs are unavailable in the current environment, fall back to parallel read-only `invoke_subagent` calls (`TypeName: "research"`, `Model: "inherit"`) with distinct lenses and disclose clearly that multi-model diversity did not run. If delegation is unavailable, apply the lenses serially and disclose that limit.
+- Run each distinct-model reviewer in parallel via `agy --sandbox --disable-slash-commands --print-timeout 0 --model <slug> -p="$(cat prompt.txt)"` (keep `--sandbox` before `-p=...`, and pass `--print-timeout 0` for `high`/`xhigh` models so slow deep reasoning is never aborted mid-turn with empty buffered stdout), or `swarm` with `model` inside an active `/swarm`, or a configured external CLI such as `claude -p`.
+- If `agy --sandbox -p=...` or cross-model slugs are unavailable in the current environment, fall back to parallel read-only `invoke_subagent` calls (`TypeName: "research"`, `Model: "inherit"`) with distinct lenses and disclose clearly that multi-model diversity did not run. If delegation is unavailable, apply the lenses serially and disclose that limit.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

@@ -23,7 +23,7 @@ Skip when the conversation is trivial, off-topic, or already covered by an exist
 
 ### 1. Locate the active transcript
 
-Use the current conversation's compact transcript at `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` (consulting `transcript_full.jsonl` only for truncated lines), or write a tight digest from the visible conversation.
+Wait for any in-flight verification or E2E run to complete and tear down before starting so the reviewed transcript captures the full outcome. Use the current conversation's compact transcript at `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` (consulting `transcript_full.jsonl` only for truncated lines), or write a tight digest from the visible conversation.
 
 ### 2. Spawn three reviewers in parallel
 

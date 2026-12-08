@@ -56,6 +56,7 @@ Removing patterns is half the job. Sterile, voiceless writing is just as obvious
 17. **Title case headings.** Use sentence case.
 18. **Decorative emojis.** Remove from headings and bullets.
 19. **Curly quotes.** Replace with straight quotes.
+20. **UI microcopy ellipses and label drift.** Strip trailing `...` and `……` from static placeholders, button labels, and status text (use real loading motion instead), and keep one canonical name for the same feature across every screen instead of cycling synonyms.
 
 ### Communication artifacts
 
