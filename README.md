@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Runtime mapping](references/agy-runtime.md) · [Credits and licenses](NOTICE.md)
 
-An **unofficial** Google Antigravity (`agy`) adaptation of Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted from [chiewoscar/pstack-codex](https://github.com/chiewoscar/pstack-codex) and [irg1008/cstack](https://github.com/irg1008/cstack). It packages **57 engineering skills**, **23 `poteto-mode` playbooks**, **2 native Antigravity custom agents** (`poteto-agent` and `comment-sicko`), and the original pstack icon. Slack automation (`cstack-benny`), `ketchup-video`, and Cursor-only `make-bot-ui` are excluded.
+An **unofficial** Google Antigravity (`agy`) adaptation of Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted from [chiewoscar/pstack-codex](https://github.com/chiewoscar/pstack-codex) and [irg1008/cstack](https://github.com/irg1008/cstack). It packages **59 engineering skills**, **23 `poteto-mode` playbooks**, **2 native Antigravity custom agents** (`poteto-agent` and `comment-sicko`), and the original pstack icon. Slack automation (`cstack-benny`), `ketchup-video`, and Cursor-only `make-bot-ui` are excluded.
 
 This is not an official Google, Cursor, Claude Code, or OpenAI release.
 
@@ -55,9 +55,9 @@ Invoke any bundled skill with `/<skill-name>` in chat, or select **`poteto-agent
 
 | Need | Skill |
 | --- | --- |
-| Understand a subsystem or its history | `/how`, `/why`, `/pstack-teach`, `/recall` |
+| Understand a subsystem or sharpen a problem | `/how`, `/why`, `/pstack-teach`, `/recall`, `/reframe` |
 | Design or parallelize a change | `/architect`, `/arena`, `/pstack-swarm`, `/poteto-mode` |
-| Challenge a diff and clean code or prose | `/interrogate`, `/blast-radius`, `/deslop`, `/no-comments`, `/unslop` |
+| Challenge a diff and clean code or prose | `/interrogate`, `/blast-radius`, `/deslop`, `/no-comments`, `/no-prose`, `/unslop` |
 | Prove app behavior and record decisions | `/create-verification-skill`, `/maintain-verification-skill`, `/show-me-your-work` |
 | Formal verification & statecharts | `/create-formal-verification-skill`, `/maintain-formal-verification-skill`, `/statechart` |
 | Help picking a skill or setup check | `/poteto-help`, `/setup-pstack` |

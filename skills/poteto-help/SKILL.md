@@ -17,7 +17,7 @@ Install this plugin in Antigravity CLI with:
 agy plugin install https://github.com/chiewoscar/pstack-agy
 ```
 
-For Windows Antigravity App alongside WSL, install into both `~/.gemini/config/plugins/pstack-agy` (WSL) and `C:\Users\<user>\.gemini\config\plugins\pstack-agy` (Windows). Start a new conversation so Antigravity discovers all 57 skills and 2 custom agents (`poteto-agent` and `comment-sicko`).
+For Windows Antigravity App alongside WSL, install into both `~/.gemini/config/plugins/pstack-agy` (WSL) and `C:\Users\<user>\.gemini\config\plugins\pstack-agy` (Windows). Start a new conversation so Antigravity discovers all 59 skills and 2 custom agents (`poteto-agent` and `comment-sicko`).
 
 Use `/setup-pstack` to inspect available models (`agy models`), check prerequisites, and optionally write `~/.gemini/config/pstack-models.md`. Code delegates default to Antigravity's active session model (`inherit`), `/recall` uses `flash` / `flash_lite`, and multi-model panels / cross-vendor judges (`/interrogate`, `/arena`, `/show-me-your-work`, `eval`, `/blast-radius`) run distinct models via `agy -p --model <slug>` (or configured external CLIs). Do not describe Cursor Custom Modes or `/loop` as Antigravity features.
 
@@ -45,6 +45,7 @@ For a substantial task, use `/poteto-mode` (or select the bundled `poteto-agent`
 | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with code changes and classify failures as model drift vs real bugs. |
 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) | Audit a project's verification skill and feature map against current code and live behavior. |
 | [`/no-comments`](../no-comments/SKILL.md) | Delegate to the bundled `comment-sicko` agent, fix accepted findings, and offer structural encodings for claimed constraints. |
+| [`/no-prose`](../no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. |
 | [`/poteto-help`](../poteto-help/SKILL.md) | Guide users through pstack setup, `/poteto-mode`, and picking the right skill, playbook, or principle. |
 | [`/poteto-mode`](../poteto-mode/SKILL.md) | Poteto's full engineering style: concise verified replies, deliberate subagents, unslopped prose, simple code, and 23 playbooks. |
 | [`/principle-attack-the-premise`](../principle-attack-the-premise/SKILL.md) | Apply when 2+ fixes sharing one premise have failed the same gate. |
@@ -73,6 +74,7 @@ For a substantial task, use `/poteto-mode` (or select the bundled `poteto-agent`
 | [`/principle-type-system-discipline`](../principle-type-system-discipline/SKILL.md) | Make illegal states unrepresentable and parse untrusted data at boundaries. |
 | [`/recall`](../recall/SKILL.md) | Reconstruct recent working context from conversation history, live state, and shared records. |
 | [`/reflect`](../reflect/SKILL.md) | Run three parallel review subagents over the active transcript to surface durable skill improvements. |
+| [`/reframe`](../reframe/SKILL.md) | Teach the expert terminology for what you are building, borrow from neighboring fields, and rewrite your description with it. |
 | [`/setup-pstack`](../setup-pstack/SKILL.md) | Check local `pstack-agy` setup, optional scripts, and Antigravity model settings. |
 | [`/sharpen`](../sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. |
 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) | Maintain a reviewable TSV decision log for long-running or unattended work. |

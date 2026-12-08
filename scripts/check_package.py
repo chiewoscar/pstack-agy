@@ -25,7 +25,7 @@ def main() -> None:
     assert 1 <= len(manifest.get("suggestedPrompts", [])) <= 3
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 57, f"Expected 57 skills, found {len(skills)}"
+    assert len(skills) == 59, f"Expected 59 skills, found {len(skills)}"
     assert not (ROOT / "skills" / "ketchup-video").exists()
     assert not (ROOT / "skills" / "make-bot-ui").exists()
     for colliding in ("swarm", "tdd", "teach"):

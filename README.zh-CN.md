@@ -2,7 +2,7 @@
 
 [English](README.md) · [运行时映射](references/agy-runtime.md) · [致谢与许可](NOTICE.md)
 
-基于 Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)、[irg1008/cstack](https://github.com/irg1008/cstack) 以及 [chiewoscar/pstack-codex](https://github.com/chiewoscar/pstack-codex) 打造的**非官方** Google Antigravity (`agy`) 插件适配版。完整打包了 **57 个工程技能（Skills）**、**23 份 `poteto-mode` 作战手册（Playbooks）**、**2 个 Antigravity 原生自定义智能体（`poteto-agent` 与 `comment-sicko`）** 以及原版图标。不包含 Slack 自动化（`cstack-benny`）、`ketchup-video` 及仅限 Cursor 的 `make-bot-ui`。
+基于 Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)、[irg1008/cstack](https://github.com/irg1008/cstack) 以及 [chiewoscar/pstack-codex](https://github.com/chiewoscar/pstack-codex) 打造的**非官方** Google Antigravity (`agy`) 插件适配版。完整打包了 **59 个工程技能（Skills）**、**23 份 `poteto-mode` 作战手册（Playbooks）**、**2 个 Antigravity 原生自定义智能体（`poteto-agent` 与 `comment-sicko`）** 以及原版图标。不包含 Slack 自动化（`cstack-benny`）、`ketchup-video` 及仅限 Cursor 的 `make-bot-ui`。
 
 本项目为独立社区适配，并非 Google、Cursor、Anthropic 或 OpenAI 官方发布。
 
@@ -48,9 +48,9 @@ WSL（`~/.gemini/config/plugins/pstack-agy`）与 Windows 桌面端 Antigravity 
 
 | 场景 | 技能 |
 | --- | --- |
-| 理解子系统与历史背景 | `/how`、`/why`、`/pstack-teach`、`/recall` |
+| 理解子系统、历史背景与重构表述 | `/how`、`/why`、`/pstack-teach`、`/recall`、`/reframe` |
 | 架构设计与并行探索 | `/architect`、`/arena`、`/pstack-swarm`、`/poteto-mode` |
-| 对抗审查与代码/文案清理 | `/interrogate`、`/blast-radius`、`/deslop`、`/no-comments`、`/unslop` |
+| 对抗审查与代码/文案清理 | `/interrogate`、`/blast-radius`、`/deslop`、`/no-comments`、`/no-prose`、`/unslop` |
 | 实证验证与决策日志 | `/create-verification-skill`、`/maintain-verification-skill`、`/show-me-your-work` |
 | 形式化验证与状态图 | `/create-formal-verification-skill`、`/maintain-formal-verification-skill`、`/statechart` |
 | 帮助选技能与环境自检 | `/poteto-help`、`/setup-pstack` |
